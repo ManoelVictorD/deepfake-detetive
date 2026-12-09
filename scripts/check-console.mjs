@@ -114,12 +114,16 @@ async function main() {
       // fallback: usa a aba about:blank e navega por CDP
     }
     if (!targetId) {
-      const list = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`)).json();
+      // Loopback-only (127.0.0.1): o CDP do navegador local só existe em
+      // http:// — não há dado de usuário nem saída de rede. Falso positivo
+      // confirmado da regra react-insecure-request; o app publicado não
+      // tem nenhuma URL http:// (ver A6 no THREAT-MODEL).
+      const list = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`)).json(); // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
       const page = list.find((t) => t.type === 'page');
       if (!page) throw new Error('nenhuma aba de página encontrada no CDP');
       targetId = page.id;
     }
-    const list = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`)).json();
+    const list = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`)).json(); // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
     const target = list.find((t) => t.id === targetId);
     if (!target) throw new Error('aba alvo não encontrada');
 

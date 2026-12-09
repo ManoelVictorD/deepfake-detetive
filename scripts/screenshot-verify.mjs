@@ -15,11 +15,15 @@ const browser = spawn(SHELL, ['--headless', '--no-sandbox', '--disable-gpu', '--
 let ws;
 try {
   for (let i = 0; i < 60; i++) {
-    try { const r = await fetch(BASE); if (r.ok) break; } catch { /* preview ainda subindo */ }
+    // Loopback-only (127.0.0.1): o preview local só existe em http:// —
+    // não há dado de usuário nem saída de rede. Falso positivo confirmado
+    // da regra react-insecure-request; o app publicado não tem nenhuma
+    // URL http:// (ver A6 no THREAT-MODEL).
+    try { const r = await fetch(BASE); if (r.ok) break; } catch { /* preview ainda subindo */ } // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
     await sleep(500);
   }
   await sleep(2000);
-  const list = await (await fetch('http://127.0.0.1:9335/json')).json();
+  const list = await (await fetch('http://127.0.0.1:9335/json')).json(); // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
   const page = list.find((t) => t.type === 'page');
   ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r) => ws.onopen = r);
