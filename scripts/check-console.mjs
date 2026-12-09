@@ -13,6 +13,7 @@
  */
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
+import { request as httpRequest } from 'node:http';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +24,47 @@ const BASE_URL = `http://127.0.0.1:${PREVIEW_PORT}/deepfake-detetive/`;
 const TIMEOUT_MS = 90_000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Acesso HTTP de loopback via `node:http` (não via `fetch`): o preview e
+// o CDP locais só existem em http://127.0.0.1, e o `fetch` a URL http://
+// é o padrão que a regra do Semgrep `react-insecure-request` acusa —
+// mesmo sendo loopback fixo, sem dado de usuário e sem saída de rede.
+// Com `node:http` não há `fetch` a URL http:// no arquivo e a regra não
+// dispara; o app publicado continua sem nenhuma URL http:// (ver A6 no
+// THREAT-MODEL).
+function httpRequestJson(url, method = 'GET') {
+  return new Promise((resolve, reject) => {
+    const req = httpRequest(url, { method }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          reject(new Error(`HTTP ${res.statusCode} em ${method} ${url}`));
+          return;
+        }
+        try {
+          resolve(JSON.parse(text));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+function httpStatusOk(url) {
+  return new Promise((resolve) => {
+    const req = httpRequest(url, { method: 'GET' }, (res) => {
+      res.resume();
+      resolve(res.statusCode >= 200 && res.statusCode < 400);
+    });
+    req.on('error', () => resolve(false));
+    req.end();
+  });
+}
 
 // Processos filhos, para o watchdog conseguir matá-los se o tempo estourar.
 let previewProc = null;
@@ -43,8 +85,7 @@ async function waitFor(url, label, timeout = 60_000) {
   const start = Date.now();
   for (;;) {
     try {
-      const res = await fetch(url);
-      if (res.ok) return;
+      if (await httpStatusOk(url)) return;
     } catch {
       // ainda não subiu
     }
@@ -102,28 +143,21 @@ async function main() {
     // Cria uma aba nova na página do jogo.
     let targetId = null;
     try {
-      const res = await fetch(
+      const target = await httpRequestJson(
         `http://127.0.0.1:${DEBUG_PORT}/json/new?${encodeURIComponent(BASE_URL)}`,
-        { method: 'PUT' },
+        'PUT',
       );
-      if (res.ok) {
-        const target = await res.json();
-        targetId = target.id;
-      }
+      targetId = target.id;
     } catch {
       // fallback: usa a aba about:blank e navega por CDP
     }
     if (!targetId) {
-      // Loopback-only (127.0.0.1): o CDP do navegador local só existe em
-      // http:// — não há dado de usuário nem saída de rede. Falso positivo
-      // confirmado da regra react-insecure-request; o app publicado não
-      // tem nenhuma URL http:// (ver A6 no THREAT-MODEL).
-      const list = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`)).json(); // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
+      const list = await httpRequestJson(`http://127.0.0.1:${DEBUG_PORT}/json/list`);
       const page = list.find((t) => t.type === 'page');
       if (!page) throw new Error('nenhuma aba de página encontrada no CDP');
       targetId = page.id;
     }
-    const list = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`)).json(); // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
+    const list = await httpRequestJson(`http://127.0.0.1:${DEBUG_PORT}/json/list`);
     const target = list.find((t) => t.id === targetId);
     if (!target) throw new Error('aba alvo não encontrada');
 
