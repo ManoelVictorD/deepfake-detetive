@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      CSP via <meta> (o GitHub Pages não permite headers customizados).
+      NENHUMA diretiva válida só por header (ex.: frame-ancestors) vai para
+      a meta — ela seria ignorada pelo navegador e geraria mensagem no
+      console (baseline A39). A proteção contra framing é o frame-buster
+      em src/main.ts, registrado no THREAT-MODEL.md.
+      Zero dependência externa em tempo de execução: tudo é empacotado
+      pelo Vite e servido da mesma origem — não há script/style externo
+      para aplicar SRI.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Deepfake Detetive — jogo em pt-BR para treinar ouvido e olho contra voz clonada e vídeo falso, com casos brasileiros reais citados como texto."
+    />
+    <title>Deepfake Detetive — É real ou deepfake?</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
