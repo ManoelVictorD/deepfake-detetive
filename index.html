@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Ícone do jogo (public/favicon.svg, mesma origem): sem ele o
+      navegador pede /favicon.ico por padrão e o 404 vira mensagem no
+      console (baseline A39) — no preview e no Pages. -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <!--
       CSP via <meta> (o GitHub Pages não permite headers customizados).
       NENHUMA diretiva válida só por header (ex.: frame-ancestors) vai para
