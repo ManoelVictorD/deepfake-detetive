@@ -42,7 +42,7 @@ próprio código — que já é público por decisão.
 | T7 | Site servido sem CSP / com dependência externa sem SRI (Pages) | CSP restritiva via `<meta http-equiv>` no `index.html` (o Pages não permite headers customizados — compensação A7); **zero dependência externa em tempo de execução**: tudo é empacotado pelo Vite e servido da mesma origem, sem CDN — logo não há script/style externo para aplicar SRI | Leitura do `index.html`; `grep http://` vazio (exceto localhost); build sem URL externa |
 | T8 | `frame-ancestors` na meta CSP gera mensagem no console e falsa proteção | A diretiva **não** está na meta (só vale por header). A proteção contra framing é o frame-buster em `src/main.ts` (`window.top !== window.self`) | Leitura do `index.html` (sem `frame-ancestors`); console verificado silencioso por leitura real (`npm run check:console`) |
 | T9 | Console do navegador com mensagens (regra 24 / A39) | Verificação por leitura real do console com o navegador headless (CDP): carregamento + fluxo completo do jogo (menu → treino → áudio → resposta → casos → quiz → sinais) com zero mensagens; job `Console silencioso (A39)` no CI roda `scripts/console-check.mjs` (Chrome pré-instalado do runner via CDP, sem Playwright/Puppeteer) a cada push/PR; o site declara o favicon (`<link rel="icon">` para `public/favicon.svg`, mesma origem) para o navegador não pedir `/favicon.ico` por padrão e gerar 404 no console | `npm run check:console` — exit 0 com "0 mensagens"; job `Console silencioso (A39)` verde no CI |
-| T10 | Runtime desatualizado com CVE conhecida | Node pinado em `engines: >=24.22.3` e no CI (`setup-node` com `24.22.3`, release de segurança de 01/dez/2026 — A32). O projeto **não tem runtime Python** (o Python do sistema não é usado em nada do projeto) | `node --version` no CI e local |
+| T10 | Runtime desatualizado com CVE conhecida | Node pinado em `engines: >=24.24.0` e no CI (`setup-node` com `24.24.0`, release de segurança de 09/dez/2026 — A32). O projeto **não tem runtime Python** (o Python do sistema não é usado em nada do projeto) | `node --version` no CI e local |
 | T11 | Áudio trava a aba ou toca sem gesto do usuário (DoS local / autoplay) | Amostra só toca por clique no botão "Ouvir o áudio" (gesto do usuário); duração total limitada a < 10 s por plano; `stop()` fecha o AudioContext ao trocar de tela | Teste de `buildSyllablePlan` (totalMs < 10.000); revisão de `app.ts` |
 | T12 | Caso fica impossível/contraditório após mudança nos dados | Teste de integridade do catálogo: todo caso tem veredito válido, explicação, sinais, mídia coerente com o tipo e com o veredito; casos reais têm fonte + URL https | `cases.test.ts` (18 casos, 9 reais / 9 falsos) |
 | T13 | O jogo é confundido com detector de deepfake (ou usado para clonar voz) | Limites honestos no README e na interface: o jogo treina sinais, **não detecta** deepfakes e **não fabrica** voz/vídeo de pessoa real; amostras rotuladas como sintéticas/fictícias em tela | Revisão do README + `cases.ts` (aviso de fictício em todo caso) |
@@ -88,7 +88,7 @@ próprio código — que já é público por decisão.
 | A11 Logs sem dados sensíveis | PASSA | Não há log com dado de jogador |
 | A12 CI verde no main | PASSA | Verificado via API (run mais recente) |
 | A13 README + SECURITY.md | PASSA | Ambos na raiz |
-| A14 Dependências atualizadas | PASSA | Nada EOL; Node 24.22.3 pinado |
+| A14 Dependências atualizadas | PASSA | Nada EOL; Node 24.24.0 pinado |
 | A15 Branch protection | PASSA | Ativa no `main` (verificado via API): exige os jobs do CI como status checks, sem exigir PR, `enforce_admins=false` |
 | A16 Dependency review em PRs | PASSA | Job no CI |
 | A17 Actions fixadas por SHA | PASSA | Só SHAs; SHAs verificados via API em 2026-12-08 |
@@ -106,7 +106,7 @@ próprio código — que já é público por decisão.
 | A29 PWA / service worker | N/A | Não há service worker |
 | A30 Mapa OWASP | PASSA | Seção 3 acima |
 | A31 Security Advisor + teste A/B | N/A | Não há Supabase/banco neste projeto |
-| A32 Runtime com patch vigente | PASSA | Node 24.22.3 pinado (engines + CI) |
+| A32 Runtime com patch vigente | PASSA | Node 24.24.0 pinado (engines + CI) |
 | A33 Descompactação segura | N/A | O projeto não extrai arquivos |
 | A34 Texto não confiável / lockfile | PASSA | `actions.lock` + job de verificação + zizmor; nenhum workflow passa texto não confiável para shell/agente |
 | A35 Contas de bot / GitHub Apps | PASSA (adaptado) | Nenhum bot/App com escrita neste repo; pushes via API com PAT do conector, autorados como Manoel |

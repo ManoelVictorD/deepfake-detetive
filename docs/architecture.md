@@ -10,7 +10,7 @@
    rodada; 2 modos (treino e desafio com recorde local); casos reais
    citados como texto, com fonte; zero dependência externa em runtime.
 2. **Restrições:** GitHub Pages (sem header customizado — CSP só via meta);
-   custo zero; Node ≥ 24.22.3; console do navegador totalmente silencioso;
+   custo zero; Node ≥ 24.24.0; console do navegador totalmente silencioso;
    nenhuma voz/vídeo de pessoa real pode ser fabricada ou clonada.
 3. **APIs e modelo de dados:** não há API. O "modelo" é o catálogo de casos
    em `src/data/cases.ts` (18 casos jogáveis fictícios + 4 casos reais

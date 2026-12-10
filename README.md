@@ -54,7 +54,7 @@ Abra o jogo no GitHub Pages: **https://manoelvictord.github.io/deepfake-detetive
 
 ### Como rodar localmente
 
-Pré-requisitos: **Node.js ≥ 24.22.3** (versão com o patch de segurança vigente — ver `THREAT-MODEL.md`).
+Pré-requisitos: **Node.js ≥ 24.24.0** (versão com o patch de segurança vigente — ver `THREAT-MODEL.md`).
 
 ```bash
 npm ci
