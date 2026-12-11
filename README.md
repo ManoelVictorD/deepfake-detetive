@@ -96,6 +96,7 @@ Resultado esperado: `CONSOLE SILENCIOSO: 0 mensagens em todo o fluxo`.
 - **Toda renderização usa `textContent`/`createElement`** — não há `innerHTML` com dado em lugar nenhum (verificado por teste).
 - **Recordes validados** — dado corrompido ou adulterado no `localStorage` nunca quebra o jogo e nunca vira recorde absurdo (teto teórico aplicado).
 - Detalhes e mapa OWASP em [`THREAT-MODEL.md`](THREAT-MODEL.md); canal de reporte em [`SECURITY.md`](SECURITY.md).
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/traffic/stuff/tags/q25nux2c7dvtw731b79p96fnb/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 ## Limites honestos
 
