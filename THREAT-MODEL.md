@@ -129,4 +129,4 @@ Se uma vulnerabilidade ou incidente for encontrado neste projeto:
 
 Canal de reporte: ver [`SECURITY.md`](SECURITY.md).
 
-- **Canary token (A49):** PLANTADA 11/12 — URL: http://canarytokens.com/traffic/stuff/tags/q25nux2c7dvtw731b79p96fnb/index.html, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Se ela for acessada, alguém está bisbilhotando o repositório.
+- **Canary token (A49):** PLANTADA 11/12 — URL: https://canarytokens.com/traffic/stuff/tags/q25nux2c7dvtw731b79p96fnb/index.html alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Se ela for acessada, alguém está bisbilhotando o repositório.
