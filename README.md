@@ -134,3 +134,6 @@ Resultado esperado: `CONSOLE SILENCIOSO: 0 mensagens em todo o fluxo`.
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
