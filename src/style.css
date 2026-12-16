@@ -597,3 +597,10 @@ body {
     padding: 16px 12px 48px;
   }
 }
+
+/* Personalidade onda 3 (16/12/2026): lupa do detetive — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(#312e8122 1.2px,transparent 1.3px);background-size:20px 20px}
+h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:8px}
+button,.botao{border-radius:8px}
+header{border-bottom:4px solid #312e81}
