@@ -36,6 +36,9 @@ jobs:
           node-version: 24.24.0 # patch de segurança vigente (baseline A32)
           cache: npm
 
+      - name: Performance budget (A86/F65)
+        run: node scripts/performance-budget.mjs
+
       - name: Instalar dependências
         run: npm ci
 
