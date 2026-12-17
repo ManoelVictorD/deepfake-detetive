@@ -1,3 +1,4 @@
+/* global document, window -- executado no navegador via page.evaluate */
 // visual-qa.mjs — QA visual real (fechamento total 17/12/2026, A84/A85/A94/A95/A96):
 // axe-core (WCAG 2.1 AA, reprova critical/serious), regressão visual contra
 // baselines PNG versionadas e screenshot QA nos 3 viewports
