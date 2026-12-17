@@ -21,3 +21,7 @@ import './style.css';
 import { mountApp } from './ui/app';
 
 mountApp();
+
+// Estado carregando (A95): inicialização concluída — remove o skeleton
+// inicial do HTML (sem ele, a tela nunca fica presa em "Carregando…").
+document.querySelector('[data-estado="carregando"]')?.remove();

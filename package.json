@@ -8,9 +8,12 @@
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "@vitest/coverage-v8": "^4.1.12",
+    "axe-core": "4.14.1",
     "eslint": "^9.39.5",
     "fast-check": "^4.11.0",
     "jsdom": "^27.0.0",
+    "playwright-core": "1.55.0",
+    "pngjs": "7.0.0",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vitest": "^4.1.12"
@@ -31,7 +34,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "test:coverage": "vitest run --coverage",
-    "test:mutation": "stryker run"
+    "test:mutation": "stryker run",
+    "test:visual-qa": "node scripts/visual-qa.mjs"
   },
   "type": "module",
   "version": "1.0.0",
