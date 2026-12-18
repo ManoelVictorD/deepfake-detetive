@@ -4,7 +4,7 @@
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "@vitest/coverage-v8": "^4.1.12",
