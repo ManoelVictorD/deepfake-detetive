@@ -6,6 +6,10 @@
 
 A dor que ele resolve: **a voz clonada já roubou mais de R$ 56 mil em Picos/PI, R$ 28 mil em Campo Grande/MS e R$ 16 mil em Feira de Santana/BA em 2026 — e ninguém treina ouvido e olho contra deepfake em pt-BR.** Quem recebe um áudio do "parente" pedindo Pix não tem tempo de pesquisar: ou reconhece o sinal na hora, ou transfere. Este jogo treina exatamente esse reconhecimento.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-regression/baseline-desktop.png)
+
 ## O jogo
 
 | Modo | O quê | Para quem |
