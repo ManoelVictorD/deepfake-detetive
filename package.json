@@ -29,6 +29,7 @@
     "check:console": "node scripts/check-console.mjs",
     "dev": "vite",
     "lint": "eslint src scripts",
+    "design-lint": "node scripts/design-lint.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
