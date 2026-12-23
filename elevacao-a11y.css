@@ -3,3 +3,32 @@
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @supports(padding:env(safe-area-inset-top)){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
+
+/* Cores forçadas do sistema (ESP-16): no modo de cores forçadas do
+   Windows e afins, a paleta própria sai e entram as cores do sistema.
+   Foco e estado nunca dependem só de cor ou de sombra: foco com
+   contorno Highlight, estado com borda e texto já presentes. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input, select, textarea, summary {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none;
+  }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText; border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+  .card, .mode-card, .quiz-card, .facts-card, .records-card { border: 1px solid CanvasText; box-shadow: none; }
+  .btn-primary { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; font-weight: bold; }
+  .btn-ghost, .btn-quiz { border: 1px dashed ButtonText; }
+  .btn-real { border: 2px solid ButtonText; }
+  .btn-fake { border: 2px dashed ButtonText; }
+  .feedback-banner, .quiz-feedback { border: 1px solid CanvasText; }
+  .feedback-correct, .quiz-right { border-style: solid; }
+  .feedback-wrong, .quiz-wrong { border: 2px dashed CanvasText; font-weight: bold; }
+  .feedback-verdict { color: CanvasText; font-weight: bold; }
+  .alert-card { border: 2px double CanvasText; }
+  .error-text { border: 2px dashed CanvasText; font-weight: bold; }
+  .progress-bar { border: 1px solid CanvasText; }
+  .progress-fill { background: Highlight; }
+}
