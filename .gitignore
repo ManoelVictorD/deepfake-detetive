@@ -21,3 +21,6 @@ Thumbs.db
 !.env.example
 reports/
 .stryker-tmp/
+
+# Capturas visuais atuais do QA (artifact do CI, nunca versionar)
+visual-actual/

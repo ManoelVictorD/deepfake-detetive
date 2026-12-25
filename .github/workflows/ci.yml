@@ -338,3 +338,10 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/visual-qa.mjs
+      - name: Publicar capturas visuais atuais para revisão
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: visual-actual-deepfake-detetive
+          path: visual-actual
+          if-no-files-found: ignore

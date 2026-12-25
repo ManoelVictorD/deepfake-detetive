@@ -130,6 +130,11 @@ try {
     if (overflow > 1) falhas += 1;
 
     const shot = await page.screenshot({ type: "png", animations: "disabled" });
+    // Captura atual sempre gravada: o CI a publica como artifact para a
+    // revisão visual e para a atualização da baseline com a imagem do
+    // próprio runner, sem depender de reprodução local.
+    mkdirSync(join(raiz, "visual-actual"), { recursive: true });
+    writeFileSync(join(raiz, "visual-actual", `${vp.nome}.png`), shot);
     const baselinePath = join(raiz, "tests", "visual-regression", `baseline-${vp.nome}.png`);
     if (args.includes("--update-baseline")) {
       mkdirSync(dirname(baselinePath), { recursive: true });
