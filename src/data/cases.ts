@@ -69,7 +69,7 @@ export interface PlayableCase {
 }
 
 export const FICTIONAL_NOTICE =
-  'Caso fictício — situação inventada para treino. Nenhuma pessoa real.';
+  'Caso fictício, situação inventada para treino. Nenhuma pessoa real.';
 
 /** Todos os casos jogáveis são fictícios por desenho. */
 export const PLAYABLE_CASES: PlayableCase[] = [
@@ -86,7 +86,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     answer: 'real',
     explanation:
       'É real. A voz respira entre as frases, a entonação sobe e desce conforme o sentido ' +
-      'e há uma pequena hesitação no meio — marcas de uma pessoa falando de verdade, ' +
+      'e há uma pequena hesitação no meio, marcas de uma pessoa falando de verdade, ' +
       'não de um modelo lendo um texto. Voz clonada costuma ser plana demais ou perfeita demais.',
     signals: [
       { title: 'Respiração', text: 'Dá para ouvir a respiração entre as frases.' },
@@ -107,12 +107,12 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     prompt: 'Ouça o áudio e decida: é a voz real do chefe ou uma voz clonada?',
     answer: 'fake',
     explanation:
-      'É falso. A voz é plana do começo ao fim — não há variação de entonação, não há ' +
+      'É falso. A voz é plana do começo ao fim, não há variação de entonação, não há ' +
       'respiração e o áudio termina num corte seco, sem despedida. Some a isso o contexto: ' +
       'número novo + pedido de dinheiro com pressa. É exatamente o roteiro do golpe da voz clonada. ' +
       'Regra de ouro: desligue e confirme por outro canal.',
     signals: [
-      { title: 'Voz plana', text: 'A entonação não muda — nem em pergunta, nem em pedido urgente.' },
+      { title: 'Voz plana', text: 'A entonação não muda, nem em pergunta, nem em pedido urgente.' },
       { title: 'Sem respiração', text: 'Nenhuma pausa para respirar entre as frases.' },
       { title: 'Corte abrupto', text: 'O áudio termina de repente, sem despedida natural.' },
       { title: 'Contexto', text: 'Número novo + foto conhecida + pedido de Pix com pressa.' },
@@ -127,7 +127,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     title: 'Áudio do "irmão": "o carro tá ótimo, pode transferir"',
     context:
       'Você está negociando um carro anunciado na internet. Um contato com a foto do seu irmão, ' +
-      'Paulo (personagem fictício), manda um áudio dizendo que viu o carro e que está tudo certo — ' +
+      'Paulo (personagem fictício), manda um áudio dizendo que viu o carro e que está tudo certo, ' +
       'é só transferir o valor.',
     prompt: 'Ouça com atenção: a voz confirma o negócio. É real ou clonada?',
     answer: 'fake',
@@ -135,9 +135,9 @@ export const PLAYABLE_CASES: PlayableCase[] = [
       'É falso. Repare na sílaba repetida no meio da frase e no timbre metálico, como se a voz ' +
       'passasse por um cano. É o mesmo roteiro dos casos reais de 2026: o golpista usa a voz de ' +
       'um parente para "aprovar" a compra do carro e a vítima transfere. Nunca transfira com base ' +
-      'só num áudio — ligue para o número que você já tem da pessoa.',
+      'só num áudio, ligue para o número que você já tem da pessoa.',
     signals: [
-      { title: 'Sílaba repetida', text: 'Uma sílaba se repete no meio da frase — falha de síntese.' },
+      { title: 'Sílaba repetida', text: 'Uma sílaba se repete no meio da frase, falha de síntese.' },
       { title: 'Timbre metálico', text: 'A voz tem um eco metálico, artificial.' },
       { title: 'Pressa para transferir', text: 'O áudio existe só para empurrar a transferência.' },
     ],
@@ -156,7 +156,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     answer: 'real',
     explanation:
       'É real. Ela se corrige no meio da frase ("quinta... quer dizer, sexta"), ri de si mesma ' +
-      'e a velocidade varia — a voz acelera no aviso e desacelera no final. Modelos de voz ' +
+      'e a velocidade varia, a voz acelera no aviso e desacelera no final. Modelos de voz ' +
       'têm dificuldade com autocorreção e riso espontâneo: o que sai é sempre "certinho demais".',
     signals: [
       { title: 'Autocorreção', text: 'Ela erra e corrige a si mesma no meio da frase.' },
@@ -179,11 +179,11 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     explanation:
       'É falso. A voz é calma e profissional, mas é perfeita demais: cada frase tem exatamente ' +
       'o mesmo ritmo, não há ruído de ambiente de call center e não há respiração. E o conteúdo ' +
-      'entrega: banco de verdade não pede confirmação de dados por ligação — é o golpe do falso ' +
+      'entrega: banco de verdade não pede confirmação de dados por ligação, é o golpe do falso ' +
       'atendente. Desligue e ligue você para o número oficial do banco.',
     signals: [
       { title: 'Ritmo perfeito', text: 'Todas as frases têm a mesma duração e o mesmo ritmo.' },
-      { title: 'Silêncio limpo demais', text: 'Nenhum ruído de fundo — nem teclado, nem outras vozes.' },
+      { title: 'Silêncio limpo demais', text: 'Nenhum ruído de fundo, nem teclado, nem outras vozes.' },
       { title: 'Pedido indevido', text: 'Banco não pede dado sensível por ligação.' },
     ],
     audioProfile: { voice: 'grave', prosody: 'plana', breath: false, metallic: true, glitch: false },
@@ -203,7 +203,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     explanation:
       'É real. O áudio tem tudo o que a síntese ainda erra: barulho de rua ao fundo, volume que ' +
       'sobe e desce, uma interrupção no meio da frase para lembrar o endereço e a respiração ' +
-      'ofegante de quem fala andando. Golpista não se dá ao trabalho de simular ambiente — e o ' +
+      'ofegante de quem fala andando. Golpista não se dá ao trabalho de simular ambiente, e o ' +
       'modelo também não consegue com naturalidade.',
     signals: [
       { title: 'Ambiente real', text: 'Barulho de rua ao fundo, variando com o movimento.' },
@@ -228,7 +228,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     explanation:
       'É falso. Olhe os detalhes: um olho está mais baixo que o outro, os brincos são diferentes ' +
       'um do outro e o quadro atrás da pessoa está torto, como se tivesse derretido. Deepfake ' +
-      'erra nos detalhes que ninguém olha — e o roteiro é clássico: promessa de ganho fácil com ' +
+      'erra nos detalhes que ninguém olha, e o roteiro é clássico: promessa de ganho fácil com ' +
       'investimento. Autoridade de verdade não vende retorno garantido em rede social.',
     signals: [
       { title: 'Olhos assimétricos', text: 'Um olho está mais baixo e maior que o outro.' },
@@ -250,7 +250,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     answer: 'real',
     explanation:
       'É real. Tudo é consistente: os dois olhos estão alinhados, os brincos são iguais, o fundo ' +
-      'está reto e a pele tem textura — poros, sombras, imperfeições leves. Vídeo gerado tende a ' +
+      'está reto e a pele tem textura, poros, sombras, imperfeições leves. Vídeo gerado tende a ' +
       'ser "perfeito demais": pele plastificada, simetria estranha e fundo que derrete nas bordas.',
     signals: [
       { title: 'Simetria natural', text: 'Olhos alinhados e brincos iguais.' },
@@ -270,7 +270,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     prompt: 'Observe a boca e a pele: é real ou manipulado?',
     answer: 'fake',
     explanation:
-      'É falso. Os dentes estão borrados — o modelo não sabe desenhar dente —, a boca não ' +
+      'É falso. Os dentes estão borrados, o modelo não sabe desenhar dente -, a boca não ' +
       'acompanha a fala e a pele parece plástico, sem um poro sequer. E o conteúdo entrega: ' +
       'auxílio de governo não é anunciado por vídeo com link de cadastro em rede social; o canal ' +
       'oficial é o site do governo. Confira sempre no canal oficial antes de clicar.',
@@ -295,7 +295,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     explanation:
       'É real. As mãos têm cinco dedos cada, com articulações naturais; os livros da estante ' +
       'têm lombadas legíveis e retas; a pele tem textura e a luz cai de forma consistente. ' +
-      'Mãos são o calcanhar de Aquiles do vídeo gerado — dedo a mais, dedo fundido ou mão ' +
+      'Mãos são o calcanhar de Aquiles do vídeo gerado, dedo a mais, dedo fundido ou mão ' +
       'deformada aparecem com frequência.',
     signals: [
       { title: 'Mãos corretas', text: 'Cinco dedos, articulações naturais.' },
@@ -311,11 +311,11 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     title: 'Vídeo da "influenciadora" vendendo curso',
     context:
       'Uma influenciadora anuncia um curso que "muda sua vida em 30 dias", com depoimento em vídeo. ' +
-      'A imagem é bonita e profissional — mas olhe com calma.',
+      'A imagem é bonita e profissional, mas olhe com calma.',
     prompt: 'A imagem é bonita. Mas é real ou gerada?',
     answer: 'fake',
     explanation:
-      'É falso — e este é o nível difícil: à primeira vista, parece perfeito. Mas a mão levantada ' +
+      'É falso, e este é o nível difícil: à primeira vista, parece perfeito. Mas a mão levantada ' +
       'tem seis dedos, um olho está deslocado e os brincos não combinam. Vídeo gerado bom engana ' +
       'no primeiro olhar; o treino é parar o dedo e olhar os detalhes: mãos, olhos, orelhas, fundo. ' +
       'E desconfiar do roteiro: promessa de transformação rápida + link de pagamento = sinal de alerta.',
@@ -341,7 +341,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     explanation:
       'É real. O vídeo treme levemente, a luz da janela muda conforme uma nuvem passa, as mãos ' +
       'têm cinco dedos e as rugas são assimétricas e naturais. Vídeo gerado é estável demais, ' +
-      'iluminado demais e simétrico demais. A imperfeição — tremor, luz que muda, ruga torta — ' +
+      'iluminado demais e simétrico demais. A imperfeição, tremor, luz que muda, ruga torta, ' +
       'é, aqui, a prova de realidade.',
     signals: [
       { title: 'Imperfeição natural', text: 'Tremor leve de quem segura o celular.' },
@@ -365,10 +365,10 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     explanation:
       'É golpe. Três sinais juntos: urgência ("em 2h"), ameaça ("será BLOQUEADA") e link ' +
       'encurtado que não é o site do banco. Banco de verdade não manda link por WhatsApp para ' +
-      'desbloquear conta — ele pede para você abrir o aplicativo oficial. Regra: nunca clique ' +
+      'desbloquear conta, ele pede para você abrir o aplicativo oficial. Regra: nunca clique ' +
       'em link de mensagem; abra o app você mesmo.',
     signals: [
-      { title: 'Urgência', text: '"em 2h" — pressa é a ferramenta do golpista.' },
+      { title: 'Urgência', text: '"em 2h", pressa é a ferramenta do golpista.' },
       { title: 'Link encurtado', text: 'O link não mostra o endereço real do banco.' },
       { title: 'Ameaça', text: '"BLOQUEADA" em maiúsculas para assustar.' },
     ],
@@ -381,7 +381,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     title: 'Mensagem da escola: reunião remarcada',
     context:
       'Mensagem no grupo da escola: "Bom dia, famílias! A reunião de pais foi remarcada para ' +
-      'quinta-feira, às 19h, no auditório. Qualquer dúvida, falem com a secretaria. — Equipe Escola Horizonte"',
+      'quinta-feira, às 19h, no auditório. Qualquer dúvida, falem com a secretaria. Equipe Escola Horizonte"',
     prompt: 'É uma mensagem legítima ou golpe?',
     answer: 'real',
     explanation:
@@ -408,7 +408,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     explanation:
       'É golpe. Prêmio que você não disputou, valor redondo, prazo de "só hoje" e um domínio ' +
       'estranho (.site) que não é de nenhuma empresa conhecida. O roteiro é sempre o mesmo: ' +
-      'a promessa de dinheiro fácil faz a pessoa clicar sem pensar — e o link rouba dados ou ' +
+      'a promessa de dinheiro fácil faz a pessoa clicar sem pensar, e o link rouba dados ou ' +
       'instala algo no celular.',
     signals: [
       { title: 'Prêmio sem disputa', text: 'Você não participou de sorteio nenhum.' },
@@ -429,7 +429,7 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     answer: 'real',
     explanation:
       'É legítima. A mensagem cita um pedido com número, dá um horário, não tem link e não pede ' +
-      'nada — nem dado, nem pagamento, nem código. Golpe de entrega sempre pede alguma coisa: ' +
+      'nada, nem dado, nem pagamento, nem código. Golpe de entrega sempre pede alguma coisa: ' +
       'uma "taxa", um código, um clique. Mensagem que só informa, sem pedir nada, é o padrão do ' +
       'comércio real.',
     signals: [
@@ -443,21 +443,21 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     id: 't5',
     kind: 'texto',
     difficulty: 3,
-    title: '"Oi, mãe, troquei de número" — pedido de Pix',
+    title: '"Oi, mãe, troquei de número", pedido de Pix',
     context:
       'WhatsApp de um número novo, com a foto do seu filho: "Oi mãe, troquei de número, salva aí. ' +
       'Preciso de um Pix de R$ 800 agora, depois te explico. Não liga, tô sem sinal."',
     prompt: 'É seu filho ou golpe?',
     answer: 'fake',
     explanation:
-      'É golpe — o famoso golpe do falso parente. Os sinais: número novo, pedido de dinheiro com ' +
+      'É golpe, o famoso golpe do falso parente. Os sinais: número novo, pedido de dinheiro com ' +
       'pressa e a proibição de ligar ("não liga"). É assim que o golpista evita que você confirme ' +
       'a voz. A defesa é simples: ligue para o número antigo do seu filho, ou pergunte algo que ' +
       'só ele saberia. Combine uma palavra-chave com a família para estes casos.',
     signals: [
       { title: 'Número novo', text: 'O contato chega por um número que você não conhece.' },
       { title: '"Não liga"', text: 'O golpista proíbe a confirmação por voz.' },
-      { title: 'Pressa', text: '"agora" — sem tempo para pensar ou conferir.' },
+      { title: 'Pressa', text: '"agora", sem tempo para pensar ou conferir.' },
     ],
     seed: 205,
   },
@@ -469,16 +469,16 @@ export const PLAYABLE_CASES: PlayableCase[] = [
     context:
       'Aviso no grupo do condomínio: "Prezados moradores, haverá manutenção na caixa d\'água ' +
       'nesta sexta-feira, das 8h às 12h. Reservem água. Dúvidas com o síndico, Sr. Antônio, no ' +
-      'apartamento 102. — Administração"',
+      'apartamento 102. Administração"',
     prompt: 'É um aviso real ou golpe?',
     answer: 'real',
     explanation:
       'É real. O aviso é específico (dia, horário, motivo), indica uma pessoa e um lugar para ' +
       'confirmar (síndico, apartamento 102) e não pede clique, dado ou pagamento. Golpe precisa ' +
-      'que você aja sem conferir — por isso ele nunca indica um caminho de confirmação offline.',
+      'que você aja sem conferir, por isso ele nunca indica um caminho de confirmação offline.',
     signals: [
       { title: 'Detalhe verificável', text: 'Dia, horário e local que você pode conferir.' },
-      { title: 'Confirmação offline', text: 'Indica o síndico e o apartamento — dá para bater na porta.' },
+      { title: 'Confirmação offline', text: 'Indica o síndico e o apartamento, dá para bater na porta.' },
       { title: 'Nada pedido', text: 'Não pede clique, dado nem dinheiro.' },
     ],
     seed: 206,
@@ -505,7 +505,7 @@ export const REAL_CASES: RealCase[] = [
     summary:
       'Um influenciador negociava um carro anunciado na internet e pediu ao tio, que mora em ' +
       'Fortaleza, para vistoriar o veículo. Criminosos entraram em contato por um número novo, ' +
-      'com a foto do tio, e mandaram áudios com a voz dele — gerada por IA — dizendo que o carro ' +
+      'com a foto do tio, e mandaram áudios com a voz dele, gerada por IA, dizendo que o carro ' +
       'estava em bom estado e que era para transferir o dinheiro. Ele transferiu e só depois, ' +
       'ligando para o número verdadeiro do tio, descobriu o golpe.',
     source: 'g1 Piauí, 13/08/2026 (registro do caso)',
@@ -519,7 +519,7 @@ export const REAL_CASES: RealCase[] = [
     summary:
       'O dono de uma oficina negociava um carro e passou o contato do irmão para vistoriar o ' +
       'veículo. Os golpistas se passaram pelo irmão, mandaram mensagens e áudios com a voz dele ' +
-      'clonada por IA confirmando a compra — e um vídeo. Ele fez o Pix de cerca de R$ 28 mil e ' +
+      'clonada por IA confirmando a compra, e um vídeo. Ele fez o Pix de cerca de R$ 28 mil e ' +
       'o contato foi bloqueado. Uma segunda família escapou do mesmo golpe conferindo direto ' +
       'com a filha.',
     source: 'g1 MS / TV Morena, 19/09/2026 (registro do caso)',
@@ -563,7 +563,7 @@ export interface Fact {
 export const FACTS: Fact[] = [
   {
     text: 'Os golpes digitais causaram R$ 21,2 bilhões de prejuízo no Brasil, com 16,5 milhões de vítimas e média de R$ 1.287 por pessoa.',
-    source: 'GASA, "O Estado dos Golpes no Brasil 2026" (mar/2025–fev/2026, divulgado ago/2026)',
+    source: 'GASA, "O Estado dos Golpes no Brasil 2026" (mar/2025 a fev/2026, divulgado ago/2026)',
   },
   {
     text: '64% das abordagens de golpe chegam pelo WhatsApp; 40% das vítimas só perceberam o golpe quando alguém as avisou.',
@@ -575,7 +575,7 @@ export const FACTS: Fact[] = [
   },
   {
     text: 'As fraudes com deepfake cresceram 126% no Brasil.',
-    source: 'Sumsub, Identity Fraud Report 2025–2026',
+    source: 'Sumsub, Identity Fraud Report 2025 a 2026',
   },
   {
     text: 'A ANPD publicou o Radar Tecnológico nº 6 sobre deepfakes em 2026.',
@@ -621,7 +621,7 @@ export const REAL_CASE_QUIZ: RealCaseQuiz[] = [
     ],
     correctIndex: 1,
     explanation:
-      'Ele pediu áudios ao cunhado com a desculpa de que não conseguia ler mensagens — e usou as gravações para imitar a voz.',
+      'Ele pediu áudios ao cunhado com a desculpa de que não conseguia ler mensagens, e usou as gravações para imitar a voz.',
   },
   {
     question: 'O que a Lupa descobriu sobre a falsa plataforma "Boost 2U Axid"?',
@@ -646,7 +646,7 @@ export interface SignalGroup {
 
 export const SIGNAL_GUIDE: SignalGroup[] = [
   {
-    title: 'No áudio — ouça',
+    title: 'No áudio, ouça',
     intro: 'Voz clonada erra no que a voz humana faz sem pensar.',
     items: [
       'Entonação plana: a voz não sobe nem desce conforme o sentido da frase.',
@@ -658,7 +658,7 @@ export const SIGNAL_GUIDE: SignalGroup[] = [
     ],
   },
   {
-    title: 'No vídeo — olhe',
+    title: 'No vídeo, olhe',
     intro: 'Deepfake erra nos detalhes que ninguém olha.',
     items: [
       'Olhos assimétricos ou que não piscam no ritmo natural.',
@@ -670,22 +670,22 @@ export const SIGNAL_GUIDE: SignalGroup[] = [
     ],
   },
   {
-    title: 'Na mensagem — leia',
+    title: 'Na mensagem, leia',
     intro: 'O golpe de texto não precisa de IA: precisa de pressa.',
     items: [
-      'Urgência: "agora", "em 2h", "só hoje" — pressa é a ferramenta do golpe.',
+      'Urgência: "agora", "em 2h", "só hoje", pressa é a ferramenta do golpe.',
       'Ameaça: "conta bloqueada", "nome sujo", "processo".',
-      'Link que não é o site oficial — encurtado ou com domínio estranho.',
+      'Link que não é o site oficial, encurtado ou com domínio estranho.',
       'Pedido de dado, senha, código ou Pix.',
-      'Número novo se passando por alguém que você conhece — e a proibição de ligar.',
+      'Número novo se passando por alguém que você conhece, e a proibição de ligar.',
     ],
   },
   {
-    title: 'A regra de ouro — faça',
+    title: 'A regra de ouro, faça',
     intro: 'Nenhum sinal sozinho prova nada. O que protege é o hábito.',
     items: [
       'Desligue e confirme por outro canal: ligue para o número que você já tem da pessoa.',
-      'Combine uma palavra-chave com a família — só vocês sabem.',
+      'Combine uma palavra-chave com a família, só vocês sabem.',
       'Nunca transfira dinheiro com base só num áudio ou num vídeo.',
       'Banco e governo não pedem dado, senha ou Pix por ligação ou WhatsApp.',
       'Autoridade de verdade não vende investimento com retorno garantido em rede social.',

@@ -176,17 +176,17 @@ function renderMenu(): void {
   wrap.appendChild(
     header(
       'Deepfake Detetive',
-      'É real ou deepfake? Treine ouvido e olho contra voz clonada e vídeo falso — com casos brasileiros.',
+      'É real ou deepfake? Treine ouvido e olho contra voz clonada e vídeo falso, com casos brasileiros.',
     ),
   );
 
   const alert = el('section', 'alert-card');
-  alert.appendChild(el('h2', 'alert-title', 'A dor é real — e tem preço'));
+  alert.appendChild(el('h2', 'alert-title', 'A dor é real, e tem preço'));
   alert.appendChild(
     el(
       'p',
       'alert-text',
-      'Em 2026, a voz clonada roubou mais de R$ 56 mil em Picos/PI, R$ 28 mil em Campo Grande/MS e R$ 16 mil em Feira de Santana/BA. Ninguém treina contra deepfake em português — até agora.',
+      'Em 2026, a voz clonada roubou mais de R$ 56 mil em Picos/PI, R$ 28 mil em Campo Grande/MS e R$ 16 mil em Feira de Santana/BA. Ninguém treina contra deepfake em português, até agora.',
     ),
   );
   const srcLink = el('a', 'alert-link', 'Ver os casos reais com fontes');
@@ -215,7 +215,7 @@ function renderMenu(): void {
     },
     {
       title: 'Casos reais',
-      desc: 'Os golpes de 2026 contados como texto, com fontes — e um quiz para fixar o que aconteceu.',
+      desc: 'Os golpes de 2026 contados como texto, com fontes, e um quiz para fixar o que aconteceu.',
       cta: 'Ler os casos',
       action: () => {
         screen = 'casos';
@@ -224,7 +224,7 @@ function renderMenu(): void {
     },
     {
       title: 'Guia de sinais',
-      desc: 'O que ouvir no áudio, o que olhar no vídeo e o que ler na mensagem — e a regra de ouro.',
+      desc: 'O que ouvir no áudio, o que olhar no vídeo e o que ler na mensagem, e a regra de ouro.',
       cta: 'Estudar os sinais',
       action: () => {
         screen = 'sinais';
@@ -249,8 +249,8 @@ function renderMenu(): void {
   const treino = records.treino;
   const desafio = records.desafio;
   const items = [
-    `Treino — melhor: ${treino.best} pts · ${treino.games} partida(s) · ${treino.totalCorrect}/${treino.totalRounds} acertos`,
-    `Desafio — melhor: ${desafio.best} pts · ${desafio.games} partida(s) · ${desafio.totalCorrect}/${desafio.totalRounds} acertos`,
+    `Treino, melhor: ${treino.best} pts · ${treino.games} partida(s) · ${treino.totalCorrect}/${treino.totalRounds} acertos`,
+    `Desafio, melhor: ${desafio.best} pts · ${desafio.games} partida(s) · ${desafio.totalCorrect}/${desafio.totalRounds} acertos`,
   ];
   for (const item of items) list.appendChild(el('li', 'records-item', item));
   rec.appendChild(list);
@@ -272,7 +272,7 @@ function renderMenu(): void {
     el(
       'p',
       'footer-text',
-      '100% local: nada sai do seu navegador, não há conta nem rastreamento. Áudios e vídeos do jogo são sintéticos e fictícios — nenhuma pessoa real foi clonada.',
+      '100% local: nada sai do seu navegador, não há conta nem rastreamento. Áudios e vídeos do jogo são sintéticos e fictícios, nenhuma pessoa real foi clonada.',
     ),
   );
   wrap.appendChild(foot);
@@ -359,7 +359,7 @@ function renderRound(): void {
       }
       playback = playSample(c.audioProfile, c.seed);
       if (!playback) {
-        playBtn.textContent = 'Seu navegador não suporta áudio — use a forma de onda acima';
+        playBtn.textContent = 'Seu navegador não suporta áudio, use a forma de onda acima';
         playBtn.disabled = true;
       }
     });
@@ -368,7 +368,7 @@ function renderRound(): void {
       el(
         'p',
         'media-note',
-        'Amostra sintética gerada no navegador — simulação didática. Não é gravação de pessoa real.',
+        'Amostra sintética gerada no navegador, simulação didática. Não é gravação de pessoa real.',
       ),
     );
   } else if (c.kind === 'video') {
@@ -376,7 +376,7 @@ function renderRound(): void {
     canvas.className = 'video-frame';
     canvas.width = 640;
     canvas.height = 360;
-    canvas.setAttribute('aria-label', 'Quadro de vídeo ilustrado — desenho gerado por código');
+    canvas.setAttribute('aria-label', 'Quadro de vídeo ilustrado, desenho gerado por código');
     const layout = computeLayout(c.seed, c.answer === 'fake' ? (c.artifacts ?? []) : []);
     drawFrame(canvas.getContext('2d'), layout, false);
     media.appendChild(canvas);
@@ -384,7 +384,7 @@ function renderRound(): void {
       el(
         'p',
         'media-note',
-        'Ilustração gerada por código — não é foto nem vídeo de pessoa real.',
+        'Ilustração gerada por código, não é foto nem vídeo de pessoa real.',
       ),
     );
   } else {
@@ -392,7 +392,7 @@ function renderRound(): void {
     bubble.appendChild(el('p', 'chat-text', c.context));
     media.appendChild(bubble);
     media.appendChild(
-      el('p', 'media-note', 'Mensagem fictícia — situação inventada para treino.'),
+      el('p', 'media-note', 'Mensagem fictícia, situação inventada para treino.'),
     );
   }
   wrap.appendChild(media);
@@ -406,7 +406,7 @@ function renderRound(): void {
     const first = c.signals[0];
     hintArea.replaceChildren();
     if (first) {
-      hintArea.appendChild(el('p', 'hint-text', `Dica: ${first.title} — ${first.text}`));
+      hintArea.appendChild(el('p', 'hint-text', `Dica: ${first.title}, ${first.text}`));
     }
     hintBtn.disabled = true;
   });
@@ -459,10 +459,10 @@ function renderFeedback(): void {
     'div',
     fb.correct ? 'feedback-banner feedback-correct' : 'feedback-banner feedback-wrong',
     fb.timedOut
-      ? 'Tempo esgotado — a rodada vale 0 pontos.'
+      ? 'Tempo esgotado, a rodada vale 0 pontos.'
       : fb.correct
         ? `Acertou! +${fb.points} pontos`
-        : 'Errou — mas aprendeu o sinal.',
+        : 'Errou, mas aprendeu o sinal.',
   );
   wrap.appendChild(banner);
   wrap.appendChild(el('h2', 'feedback-title', c.title));
@@ -484,13 +484,13 @@ function renderFeedback(): void {
     drawFrame(canvas.getContext('2d'), layout, true);
     wrap.appendChild(canvas);
     wrap.appendChild(
-      el('p', 'media-note', 'Os círculos numerados marcam os artefatos — confira a lista abaixo.'),
+      el('p', 'media-note', 'Os círculos numerados marcam os artefatos, confira a lista abaixo.'),
     );
   }
 
   const sigList = el('ol', 'signals-list');
   c.signals.forEach((s) => {
-    const li = el('li', 'signal-item', `${s.title} — ${s.text}`);
+    const li = el('li', 'signal-item', `${s.title}, ${s.text}`);
     sigList.appendChild(li);
   });
   wrap.appendChild(el('h3', 'section-title', 'Os sinais desta rodada'));
@@ -550,7 +550,7 @@ function renderResults(): void {
     const item = el(
       'li',
       'result-item',
-      `${r.title} — você disse ${given === null ? 'nada (tempo esgotado)' : given === 'real' ? 'REAL' : 'DEEPFAKE'} · certo: ${r.answer === 'real' ? 'REAL' : 'DEEPFAKE'} · ${ok ? 'acertou' : 'errou'} · ${s.pointsPerRound[i]} pts`,
+      `${r.title}, você disse ${given === null ? 'nada (tempo esgotado)' : given === 'real' ? 'REAL' : 'DEEPFAKE'} · certo: ${r.answer === 'real' ? 'REAL' : 'DEEPFAKE'} · ${ok ? 'acertou' : 'errou'} · ${s.pointsPerRound[i]} pts`,
     );
     list.appendChild(item);
   });
@@ -573,14 +573,14 @@ function renderCasos(): void {
   const wrap = el('div', 'screen screen-casos');
   wrap.appendChild(
     header(
-      'Casos reais — 2026',
-      'Estes casos aconteceram de verdade. São citados como texto, com fonte — nenhum deles vira áudio ou vídeo jogável.',
+      'Casos reais, 2026',
+      'Estes casos aconteceram de verdade. São citados como texto, com fonte, nenhum deles vira áudio ou vídeo jogável.',
     ),
   );
 
   for (const rc of REAL_CASES) {
     const card = el('article', 'real-case');
-    card.appendChild(el('h3', 'real-case-title', `${rc.city} — ${rc.amount}`));
+    card.appendChild(el('h3', 'real-case-title', `${rc.city}, ${rc.amount}`));
     card.appendChild(el('p', 'real-case-date', rc.date));
     card.appendChild(el('p', 'real-case-summary', rc.summary));
     const link = el('a', 'real-case-link', rc.source);
@@ -591,7 +591,7 @@ function renderCasos(): void {
     wrap.appendChild(card);
   }
 
-  wrap.appendChild(el('h2', 'section-title', 'Quiz — o que você lembra?'));
+  wrap.appendChild(el('h2', 'section-title', 'Quiz, o que você lembra?'));
   const quiz = REAL_CASE_QUIZ[quizIndex];
   if (quiz) {
     const qCard = el('div', 'quiz-card');
@@ -646,7 +646,7 @@ function renderSinais(): void {
   wrap.appendChild(
     header(
       'Guia de sinais',
-      'O que ouvir, o que olhar e o que ler — antes de transferir, clicar ou acreditar.',
+      'O que ouvir, o que olhar e o que ler, antes de transferir, clicar ou acreditar.',
     ),
   );
   for (const group of SIGNAL_GUIDE) {
@@ -686,7 +686,7 @@ export function mountApp(): void {
   // Total de casos disponíveis (sanidade: o catálogo não pode estar vazio).
   if (PLAYABLE_CASES.length === 0) {
     root().appendChild(
-      el('p', 'error-text', 'Catálogo de casos vazio — o jogo não pode começar.'),
+      el('p', 'error-text', 'Catálogo de casos vazio, o jogo não pode começar.'),
     );
     return;
   }
