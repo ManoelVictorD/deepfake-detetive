@@ -24,3 +24,18 @@
   SECURITY.md; encarregado/DPO responde por esse canal.
 - IA Aplicada: quando houver modelo/IA, a interface declara uso,
   limites e revisão humana para decisão sobre pessoa.
+## Registro do art. 37 conferido no código (ESP-13, 2026-12-26)
+
+Conferência em `src/engine/storage.ts` e `src/engine/game.ts`: o jogo
+não pede nome, foto, voz nem conta, e nenhum caso sai do navegador.
+
+| Operação | O que guarda | Para quê | Base legal | Sai do aparelho? | Quanto tempo |
+|---|---|---|---|---|---|
+| Recordes por modo | Melhor pontuação, acertos e rodadas do treino e do desafio | Mostrar evolução ao jogador | Tarefa pedida pelo jogador (art. 7º, V) | Não, `localStorage` local | Até limpar os dados do site |
+| Sessão em andamento | Vereditos e pontos da partida atual, só em memória | Pontuar a rodada | Tarefa pedida pelo jogador (art. 7º, V) | Não | Some ao fechar a aba |
+
+Como não há identificador nem envio, não existe tratamento de dado
+pessoal por controlador externo neste produto; o registro declara o
+fluxo real em vez de prometer política genérica. Valores lidos do
+armazenamento são saneados antes do uso, para recorde adulterado não
+virar pontuação impossível.

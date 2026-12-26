@@ -58,3 +58,32 @@ Identidade visual própria: lupa do detetive, roxo de jogo investigativo. Domín
 | williamngan/pts | vocabulário geométrico para fundo vivo do jogo, sem trocar motor sem medição | identidade lupa mantida |
 
 N/A por superfície inexistente nomeada: shader/3D pesado, Kubernetes (kyverno), RAG/memória de agente, mapa geoespacial, tela embarcada, SSO multi-serviço e canvas editável onde o repo não tem essa superfície (ver linha do tipo na matriz 17/12). Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) não é referência aprovada e não foi usada.
+## Passada ESP-08 a ESP-14 (2026-12-26)
+
+- ESP-08 desktop: N/A. Jogo de navegador sem Electron, sem processo
+  principal e sem decisão sobre certificado TLS no cliente.
+- ESP-09 IoT: N/A. Nenhum firmware ou aparelho; voz clonada e vídeo
+  falso são casos de treino, não dispositivos do produto.
+- ESP-10 cloud e SRE: PASSA. Política de orçamento de erro em
+  `docs/SLO.md`, janela de 30 dias e congelamento do catálogo de casos
+  como consequência declarada.
+- ESP-11 ofensiva: N/A. Sem servidor próprio nem API; página estática
+  não emite cabeçalho CORS e não há origem para refletir.
+- ESP-12 defensiva e AppSec (SSDF PW.7): PASSA, decisão abaixo.
+- ESP-13 privacidade: PASSA. Registro do art. 37 em `PRIVACY.md` com
+  recordes locais e sessão em memória, sem dado pessoal transmitido.
+- ESP-14 QA: PASSA. `tests/transicao-estado-esp14.test.ts` percorre a
+  sessão do primeiro caso ao fim, 7 de 7 transições do modelo, com
+  veredito inválido e resposta após o fim ignorados sem pontuar.
+
+### Revisão decidida por tipo de mudança (PW.7)
+
+| Mudança | Olho humano | Ferramenta real do repo |
+|---|---|---|
+| Motor e pontuação (`src/engine`) | Diff lido com a tabela de pontos ao lado | Vitest com cobertura do motor, ESLint, Semgrep |
+| Caso novo do catálogo | Sinal do golpe conferido como jogador | Testes de frescor e de estados da interface |
+| Áudio, vídeo e canvas | Reprodução ouvida e vista no navegador | QA visual, Axe e checagem de console |
+| Dependência | Lockfile revisado linha a linha | npm audit, Gitleaks e Scorecard |
+
+Triagem desta passada: nenhum achado explorável novo; as lacunas eram
+documentais e de teste de transição, fechadas nos arquivos citados.
